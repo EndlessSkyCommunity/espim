@@ -26,7 +26,7 @@ impl AvailablePlugin {
         fs::create_dir_all(&destination)?;
 
         let bytes = util::download(&self.url)?;
-        util::unzip(&destination, bytes)?;
+        util::extract(&destination, bytes)?;
 
         let mut version_file_path = destination;
         version_file_path.push(".version");
